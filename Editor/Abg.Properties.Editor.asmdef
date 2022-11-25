@@ -1,0 +1,16 @@
+{
+  "name": "Abg.Properties.Editor",
+  "rootNamespace": "Abg.Properties",
+  "references": [
+    "Abg.Properties"
+  ],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
