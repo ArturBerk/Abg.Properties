@@ -62,7 +62,11 @@ namespace Abg.Properties
                     {
                         using var intend = sb.Intend();
                         if (!type.IsAbstract)
-                            sb.NewLine("new ").GenericType(typeof(SelfProperty<>), type).T("(),");
+                        {
+                            sb.NewLine("new ").GenericType(typeof(SelfProperty<>), type).T("()");
+                            if (properties.Count > 0) sb.T(",");
+                        }
+
                         for (var index = 0; index < properties.Count; index++)
                         {
                             PropertyBuilder propertyBuilder = properties[index];
