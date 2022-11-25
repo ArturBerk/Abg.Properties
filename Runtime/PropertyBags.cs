@@ -7,8 +7,11 @@ namespace Abg.Properties
 {
     public static class PropertyBags
     {
+        internal static readonly HashSet<Type> registeredBags = new HashSet<Type>();
         private static readonly ConcurrentDictionary<Type, Func<IPropertyBag>> propertyBags =
             new ConcurrentDictionary<Type, Func<IPropertyBag>>();
+
+        public static ISet<Type> RegisteredTypes => registeredBags;
 
         public static IPropertyBag InstanceForContainer(Type containerType)
         {
@@ -45,6 +48,7 @@ namespace Abg.Properties
                 instance = value;
                 if (instance != null)
                 {
+                    PropertyBags.registeredBags.Add(typeof(TContainer));
                     // Guard IL2CPP
                     GetProvider();
                 }
@@ -57,13 +61,5 @@ namespace Abg.Properties
         {
             return Instance;
         }
-    }
-
-    public interface IStandardPropertyBag
-    {
-    }
-
-    public interface IStandardPropertyBag<TContainer> : IStandardPropertyBag
-    {
     }
 }

@@ -1,0 +1,16 @@
+{
+  "name": "Abg.Properties.Unity",
+  "rootNamespace": "Abg.Properties",
+  "references": [
+    "Abg.Properties"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -27,7 +27,7 @@ namespace Abg.Properties
 
         private interface IHelperHandler : IPropertyHandler
         {
-            public IProperty ForwardedProperty { get; }
+            IProperty ForwardedProperty { get; }
         }
 
         private class HelperHandler<TContainer> : IHelperHandler

@@ -31,46 +31,54 @@ namespace Abg.Properties
         {
             var propertyPath = Path.ToString();
             sb.T("new ").GenericType(typeof(DelegateProperty<,>), ContainerType, Type).T("(\"").T(Path.ToString()).T("\",");
-            using var intend = sb.Intend();
-            if (CanGet)
-                sb.NewLine("(").TypeFullname(ContainerType).T(" container, out ").TypeFullname(Type)
-                    .T(" value) => value = container.").T(propertyPath).T(",");
-            else
-                sb.NewLine("null,");
-
-            if (CanSet)
+            using (sb.Intend())
             {
-                sb.NewLine("(").TypeFullname(ContainerType).T(" container, in ").TypeFullname(Type).T(" value) => ");
-                if (Path.Length == 1)
+                if (CanGet)
+                    sb.NewLine("(").TypeFullname(ContainerType).T(" container, out ").TypeFullname(Type)
+                        .T(" value) => value = container.").T(propertyPath).T(",");
+                else
+                    sb.NewLine("null,");
+
+                if (CanSet)
                 {
-                    sb.T("container.").T(Path[0].ToString()).T(" = value");
+                    sb.NewLine("(").TypeFullname(ContainerType).T(" container, in ").TypeFullname(Type)
+                        .T(" value) => ");
+                    if (Path.Length == 1)
+                    {
+                        sb.T("container.").T(Path[0].ToString()).T(" = value");
+                    }
+                    else
+                    {
+                        using (sb.NewLine().Block())
+                        {
+                            var previousContainer = "container";
+                            for (int i = 0; i < Path.Length - 1; i++)
+                            {
+                                var newContainer = "v" + i;
+                                sb.NewLine("var ").T(newContainer).T(" = ").T(previousContainer).T(".")
+                                    .T(Path[i].ToString()).T(";");
+                                previousContainer = newContainer;
+                            }
+
+                            sb.NewLine(previousContainer).T(".").T(Path[Path.Length - 1].ToString()).T(" = value;");
+
+                            for (int i = Path.Length - 2; i > 0; i--)
+                            {
+                                var leftContainer = "v" + (i - 1);
+                                var rightContainer = "v" + i;
+                                sb.NewLine(leftContainer).T(".").T(Path[i].ToString()).T(" = ").T(rightContainer)
+                                    .T(";");
+                            }
+
+                            sb.NewLine("container.").T(Path[0].ToString()).T(" = v0;");
+                        }
+                    }
                 }
                 else
-                {
-                    using var block = sb.NewLine().Block();
-                    var previousContainer = "container";
-                    for (int i = 0; i < Path.Length - 1; i++)
-                    {
-                        var newContainer = "v" + i;
-                        sb.NewLine("var ").T(newContainer).T(" = ").T(previousContainer).T(".").T(Path[i].ToString()).T(";");
-                        previousContainer = newContainer;
-                    }
+                    sb.NewLine("null");
 
-                    sb.NewLine(previousContainer).T(".").T(Path[Path.Length - 1].ToString()).T(" = value;");
-
-                    for (int i = Path.Length - 2; i > 0; i--)
-                    {
-                        var leftContainer = "v" + (i - 1);
-                        var rightContainer = "v" + i;
-                        sb.NewLine(leftContainer).T(".").T(Path[i].ToString()).T(" = ").T(rightContainer).T(";");
-                    }
-                    sb.NewLine("container.").T(Path[0].ToString()).T(" = v0;");
-                }
+                sb.T(")");
             }
-            else
-                sb.NewLine("null");
-
-            sb.T(")");
         }
 
         private void PropertyName(SourceBuilder sb)

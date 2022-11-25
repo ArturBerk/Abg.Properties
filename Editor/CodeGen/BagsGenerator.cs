@@ -173,7 +173,22 @@ namespace Abg.Properties
 
             var generatePropertyBagTypes = new HashSet<Type>();
             var unwrapTypes = new HashSet<Type>();
+            var standardExposedTypes = new HashSet<Type>();
             
+            foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                foreach (StandardPropertiesExposedAttribute attribute in assembly.GetCustomAttributes(
+                             typeof(StandardPropertiesExposedAttribute), false).OfType<StandardPropertiesExposedAttribute>())
+                {
+                    if (attribute.ContainerType == null 
+                        || attribute.ContainerType.IsInterface 
+                        || attribute.ContainerType.IsValueType) continue;
+
+                    standardExposedTypes.Add(attribute.ContainerType);
+                }
+            }
+
+
             foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
             {
                 foreach (ExposePropertiesTypeAttribute attribute in assembly.GetCustomAttributes(
@@ -187,8 +202,7 @@ namespace Abg.Properties
                         var type = attribute.Type;
                         while (type != null && type != typeof(object))
                         {
-                            var bag = PropertyBags.InstanceForContainer(type);
-                            if (!(bag is IStandardPropertyBag))
+                            if (!standardExposedTypes.Contains(type))
                                 generatePropertyBagTypes.Add(type);
                             type = type.BaseType;
                         }
@@ -205,8 +219,7 @@ namespace Abg.Properties
                     var type = type1;
                     while (type != null && type != typeof(object))
                     {
-                        var bag = PropertyBags.InstanceForContainer(type);
-                        if (!(bag is IStandardPropertyBag))
+                        if (!standardExposedTypes.Contains(type))
                             generatePropertyBagTypes.Add(type);
                         type = type.BaseType;
                     }
@@ -231,10 +244,12 @@ namespace Abg.Properties
                     bagBuilder.Build(sourceBuilder, generationContext);
                     var filename = Path.Combine(generatedPath,
                         string.Format(generationContext.FilenameFormat, bagBuilder.BagName));
-                    using var fileStream = new FileStream(filename, FileMode.Create, FileAccess.Write);
-                    //if (fileStream.Length == sourceBuilder.Length) continue;
-                    using var writer = new StreamWriter(fileStream);
-                    writer.Write(sourceBuilder.ToString());
+                    
+                    using (var fileStream = new FileStream(filename, FileMode.Create, FileAccess.Write))
+                    using (var writer = new StreamWriter(fileStream))
+                    {
+                        writer.Write(sourceBuilder.ToString());
+                    }
                 }
                 finally
                 {

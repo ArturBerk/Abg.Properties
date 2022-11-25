@@ -29,53 +29,58 @@ namespace Abg.Properties
         public void Build(SourceBuilder sb, IGenerationContext context)
         {
             sb.NewLine($"namespace {context.GenerationNamespace}");
-            using var namespaceBlock = sb.Block();
-            if (context.MarkWithPreserveAttribute)
-                sb.NewLine().T("[").TypeFullname(typeof(PreserveAttribute)).T("]");
+            using (sb.Block())
             {
-                sb.NewLine().T(context.IsBagsPublic ? "public" : "internal").T(" static class ").T(bagName);
-                using var classBlock = sb.Block();
-
-                if (context.SetBagInstance)
+                if (context.MarkWithPreserveAttribute)
                 {
-                    sb.NewLine("#if UNITY_EDITOR");
-                    sb.NewLine("[UnityEditor.InitializeOnLoadMethod]");
-                    sb.NewLine("#else");
-                    sb.NewLine(
-                        "[UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.AfterAssembliesLoaded)]");
-                    sb.NewLine("#endif");
-                    {
-                        using var initializeBlock = sb.NewLine("private static void Initialize()").Block();
-                        sb.NewLine("AddPropertiesToBag();");
-                    }
+                    sb.NewLine().T("[").TypeFullname(typeof(PreserveAttribute)).T("]");
                 }
 
-                //if (context.CreateBagGuardField) sb.NewLine().T("private ").T(propertyBagsType).T(" __guardInstance__;");
-
-                sb.NewLine();
-
+                sb.NewLine().T(context.IsBagsPublic ? "public" : "internal").T(" static class ").T(bagName);
+                using (sb.Block())
                 {
-                    using var addPropertiesBlock = sb.NewLine("public static void AddPropertiesToBag()").Block();
-
-                    sb.NewLine("var propertyBag = ").GenericType(typeof(PropertyBags<>), type).T(".Instance;");
-                    sb.NewLine("propertyBag.AddProperties(");
+                    if (context.SetBagInstance)
                     {
-                        using var intend = sb.Intend();
-                        if (!type.IsAbstract)
+                        sb.NewLine("#if UNITY_EDITOR");
+                        sb.NewLine("[UnityEditor.InitializeOnLoadMethod]");
+                        sb.NewLine("#else");
+                        sb.NewLine(
+                            "[UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.AfterAssembliesLoaded)]");
+                        sb.NewLine("#endif");
+                        using (sb.NewLine("private static void Initialize()").Block())
                         {
-                            sb.NewLine("new ").GenericType(typeof(SelfProperty<>), type).T("()");
-                            if (properties.Count > 0) sb.T(",");
-                        }
-
-                        for (var index = 0; index < properties.Count; index++)
-                        {
-                            PropertyBuilder propertyBuilder = properties[index];
-                            if (index > 0) sb.T(",");
-                            sb.NewLine();
-                            propertyBuilder.BuildInitializer(sb, context);
+                            sb.NewLine("AddPropertiesToBag();");
                         }
                     }
-                    sb.NewLine(");");
+
+                    //if (context.CreateBagGuardField) sb.NewLine().T("private ").T(propertyBagsType).T(" __guardInstance__;");
+
+                    sb.NewLine();
+
+                    using (sb.NewLine("public static void AddPropertiesToBag()").Block())
+                    {
+                        sb.NewLine("var propertyBag = ").GenericType(typeof(PropertyBags<>), type)
+                            .T(".Instance;");
+                        sb.NewLine("propertyBag.AddProperties(");
+                        using (sb.Intend())
+                        {
+                            if (!type.IsAbstract)
+                            {
+                                sb.NewLine("new ").GenericType(typeof(SelfProperty<>), type).T("()");
+                                if (properties.Count > 0) sb.T(",");
+                            }
+
+                            for (var index = 0; index < properties.Count; index++)
+                            {
+                                PropertyBuilder propertyBuilder = properties[index];
+                                if (index > 0) sb.T(",");
+                                sb.NewLine();
+                                propertyBuilder.BuildInitializer(sb, context);
+                            }
+                        }
+
+                        sb.NewLine(");");
+                    }
                 }
             }
         }
