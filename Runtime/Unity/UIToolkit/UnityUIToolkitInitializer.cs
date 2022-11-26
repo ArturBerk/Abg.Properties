@@ -10,13 +10,17 @@ using UnityEditor;
 [assembly:StandardPropertiesExposed(typeof(TextElement))]
 [assembly:StandardPropertiesExposed(typeof(VisualElement))]
 [assembly:StandardPropertiesExposed(typeof(BaseField<bool>))]
-[assembly:StandardPropertiesExposed(typeof(BaseBoolField))]
-[assembly:StandardPropertiesExposed(typeof(Toggle))]
-[assembly:StandardPropertiesExposed(typeof(AbstractProgressBar))]
-[assembly:StandardPropertiesExposed(typeof(ProgressBar))]
 [assembly:StandardPropertiesExposed(typeof(BaseField<string>))]
 [assembly:StandardPropertiesExposed(typeof(TextInputBaseField<string>))]
 [assembly:StandardPropertiesExposed(typeof(TextField))]
+[assembly:StandardPropertiesExposed(typeof(Toggle))]
+#if UNITY_2021_2_OR_NEWER
+[assembly:StandardPropertiesExposed(typeof(BaseBoolField))]
+#endif
+#if UNITY_2021_1_OR_NEWER
+[assembly:StandardPropertiesExposed(typeof(AbstractProgressBar))]
+[assembly:StandardPropertiesExposed(typeof(ProgressBar))]
+#endif
 
 namespace Abg.Bindings
 {
@@ -35,12 +39,17 @@ namespace Abg.Bindings
             UnityEngine_UIElements_TextElementBag.ExposeStandardProperties();
             UnityEngine_UIElements_VisualElementBag.ExposeStandardProperties();
             UnityEngine_UIElements_BaseField_bool_Bag.ExposeStandardProperties();
-            UnityEngine_UIElements_BaseBoolFieldBag.ExposeStandardProperties();
             UnityEngine_UIElements_ToggleBag.ExposeStandardProperties();
-            UnityEngine_UIElements_AbstractProgressBarBag.ExposeStandardProperties();
-            UnityEngine_UIElements_ProgressBarBag.ExposeStandardProperties();
             UnityEngine_UIElements_BaseField_string_Bag.ExposeStandardProperties();
             UnityEngine_UIElements_TextFieldBag.ExposeStandardProperties();
+            
+#if UNITY_2021_2_OR_NEWER
+            UnityEngine_UIElements_BaseBoolFieldBag.ExposeStandardProperties();
+#endif
+#if UNITY_2021_1_OR_NEWER
+            UnityEngine_UIElements_AbstractProgressBarBag.ExposeStandardProperties();
+            UnityEngine_UIElements_ProgressBarBag.ExposeStandardProperties();
+#endif
         }
     }
 }

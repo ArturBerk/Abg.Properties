@@ -15,10 +15,6 @@ namespace Abg.Bindings
                 ), new DelegateProperty<UnityEngine.UI.Graphic, System.Boolean>("raycastTarget",
                     (UnityEngine.UI.Graphic container, out System.Boolean value) => value = container.raycastTarget,
                     (UnityEngine.UI.Graphic container, in System.Boolean value) => container.raycastTarget = value
-                ), new DelegateProperty<UnityEngine.UI.Graphic, UnityEngine.Vector4>("raycastPadding",
-                    (UnityEngine.UI.Graphic container, out UnityEngine.Vector4 value) =>
-                        value = container.raycastPadding,
-                    (UnityEngine.UI.Graphic container, in UnityEngine.Vector4 value) => container.raycastPadding = value
                 ), new DelegateProperty<UnityEngine.UI.Graphic, System.Int32>("depth",
                     (UnityEngine.UI.Graphic container, out System.Int32 value) => value = container.depth,
                     null

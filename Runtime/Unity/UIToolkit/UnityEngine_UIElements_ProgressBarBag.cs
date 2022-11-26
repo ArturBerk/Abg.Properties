@@ -1,4 +1,5 @@
-﻿using Abg.Properties;
+﻿#if UNITY_2021_1_OR_NEWER
+using Abg.Properties;
 using UnityEngine.UIElements;
 
 namespace Abg.Bindings
@@ -14,3 +15,4 @@ namespace Abg.Bindings
         }
     }
 }
+#endif
