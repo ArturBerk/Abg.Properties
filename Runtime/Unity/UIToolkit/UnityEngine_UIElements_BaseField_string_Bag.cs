@@ -1,7 +1,6 @@
-﻿using Abg.Properties;
-using UnityEngine.UIElements;
+﻿using UnityEngine.UIElements;
 
-namespace Abg.Bindings
+namespace Abg.Properties
 {
     [UnityEngine.Scripting.PreserveAttribute]
     internal static class UnityEngine_UIElements_BaseField_string_Bag

@@ -1,8 +1,7 @@
 ﻿#if UNITY_2021_1_OR_NEWER
-using Abg.Properties;
 using UnityEngine.UIElements;
 
-namespace Abg.Bindings
+namespace Abg.Properties
 {
     [UnityEngine.Scripting.PreserveAttribute]
     internal static class UnityEngine_UIElements_AbstractProgressBarBag

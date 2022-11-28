@@ -1,7 +1,6 @@
-using Abg.Properties;
 using UnityEngine.UI;
 
-namespace Abg.Bindings
+namespace Abg.Properties
 {
     [UnityEngine.Scripting.PreserveAttribute]
     internal static class UnityEngine_UI_SelectableBag

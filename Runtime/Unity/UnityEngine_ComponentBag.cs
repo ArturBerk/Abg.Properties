@@ -1,7 +1,6 @@
-using Abg.Properties;
 using UnityEngine;
 
-namespace Abg.Bindings
+namespace Abg.Properties
 {
     internal static class UnityEngine_ComponentBag
     {

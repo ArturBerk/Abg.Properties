@@ -1,11 +1,11 @@
 ﻿using System.Runtime.CompilerServices;
-using Abg.Bindings;
 using Abg.Properties;
-using UnityEngine;
-using Object = UnityEngine.Object;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
+using UnityEngine;
+using UnityEngine.Scripting;
+using Object = UnityEngine.Object;
 
 [assembly:InternalsVisibleTo("Abg.Bindings.Editor")]
 [assembly:ExposePropertiesType(typeof(Vector2))]
@@ -20,10 +20,12 @@ using UnityEditor;
 [assembly:StandardPropertiesExposed(typeof(Behaviour))]
 [assembly:StandardPropertiesExposed(typeof(Transform))]
 
-namespace Abg.Bindings
+namespace Abg.Properties
 {
-    internal static class UnityInitializer
+    [Preserve]
+    public static class UnityInitializer
     {
+        [Preserve]
 #if UNITY_EDITOR
         [InitializeOnLoadMethod]
         private static void InitializeEditor()

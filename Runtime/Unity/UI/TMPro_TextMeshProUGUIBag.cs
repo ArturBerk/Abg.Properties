@@ -1,7 +1,6 @@
-using Abg.Properties;
 using TMPro;
 
-namespace Abg.Bindings
+namespace Abg.Properties
 {
     [UnityEngine.Scripting.PreserveAttribute]
     internal static class TMPro_TextMeshProUGUIBag

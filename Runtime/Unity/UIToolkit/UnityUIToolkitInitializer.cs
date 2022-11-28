@@ -1,9 +1,10 @@
 ﻿using Abg.Properties;
-
-using UnityEngine.UIElements;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
+using UnityEngine;
+using UnityEngine.Scripting;
+using UnityEngine.UIElements;
 
 [assembly:StandardPropertiesExposed(typeof(Label))]
 [assembly:StandardPropertiesExposed(typeof(Button))]
@@ -22,10 +23,12 @@ using UnityEditor;
 [assembly:StandardPropertiesExposed(typeof(ProgressBar))]
 #endif
 
-namespace Abg.Bindings
+namespace Abg.Properties
 {
-    internal static class UnityUIToolkitInitializer
+    [Preserve]
+    public static class UnityUIToolkitInitializer
     {
+        [Preserve]
 #if UNITY_EDITOR
         [InitializeOnLoadMethod]
         private static void InitializeEditor()
@@ -51,5 +54,21 @@ namespace Abg.Bindings
             UnityEngine_UIElements_ProgressBarBag.ExposeStandardProperties();
 #endif
         }
+    }
+
+    [Preserve]
+    internal static class TestInitializer
+    {
+            [Preserve]
+#if UNITY_EDITOR
+            [InitializeOnLoadMethod]
+            private static void InitializeEditor1()
+#else
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
+        public static void Initialize1()
+#endif
+            {
+                    Debug.Log("Test Initialize UITOLKIT!!!!!!!!!!!!!!!!!");
+            }
     }
 }

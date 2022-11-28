@@ -1,9 +1,7 @@
-﻿using System.Runtime.CompilerServices;
-using Abg.Bindings;
-using Abg.Properties;
+﻿using Abg.Properties;
 using TMPro;
+using UnityEngine.Scripting;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 #if UNITY_EDITOR
 using UnityEditor;
@@ -19,10 +17,12 @@ using UnityEditor;
 [assembly:StandardPropertiesExposed(typeof(TMP_InputField))]
 [assembly:StandardPropertiesExposed(typeof(Image))]
 
-namespace Abg.Bindings
+namespace Abg.Properties
 {
-    internal static class UnityUIInitializer
+    [Preserve]
+    public static class UnityUIInitializer
     {
+        [Preserve]
 #if UNITY_EDITOR
         [InitializeOnLoadMethod]
         private static void InitializeEditor()
