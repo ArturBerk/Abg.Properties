@@ -55,20 +55,4 @@ namespace Abg.Properties
 #endif
         }
     }
-
-    [Preserve]
-    internal static class TestInitializer
-    {
-            [Preserve]
-#if UNITY_EDITOR
-            [InitializeOnLoadMethod]
-            private static void InitializeEditor1()
-#else
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
-        public static void Initialize1()
-#endif
-            {
-                    Debug.Log("Test Initialize UITOLKIT!!!!!!!!!!!!!!!!!");
-            }
-    }
 }
