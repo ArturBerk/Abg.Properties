@@ -177,8 +177,8 @@ namespace Abg.Properties
             
             foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
             {
-                foreach (StandardPropertiesExposedAttribute attribute in assembly.GetCustomAttributes(
-                             typeof(StandardPropertiesExposedAttribute), false).OfType<StandardPropertiesExposedAttribute>())
+                foreach (PropertiesExposedForTypeAttribute attribute in assembly.GetCustomAttributes(
+                             typeof(PropertiesExposedForTypeAttribute), false).OfType<PropertiesExposedForTypeAttribute>())
                 {
                     if (attribute.ContainerType == null 
                         || attribute.ContainerType.IsInterface 
@@ -191,8 +191,8 @@ namespace Abg.Properties
 
             foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
             {
-                foreach (ExposePropertiesTypeAttribute attribute in assembly.GetCustomAttributes(
-                             typeof(ExposePropertiesTypeAttribute), false).OfType<ExposePropertiesTypeAttribute>())
+                foreach (ExposePropertiesForTypeAttribute attribute in assembly.GetCustomAttributes(
+                             typeof(ExposePropertiesForTypeAttribute), false).OfType<ExposePropertiesForTypeAttribute>())
                 {
                     if (attribute.Type == null || attribute.Type.IsInterface) continue;
                     if (attribute.Type.IsValueType)

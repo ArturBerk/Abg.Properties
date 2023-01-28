@@ -6,21 +6,21 @@ using UnityEngine;
 using UnityEngine.Scripting;
 using UnityEngine.UIElements;
 
-[assembly:StandardPropertiesExposed(typeof(Label))]
-[assembly:StandardPropertiesExposed(typeof(Button))]
-[assembly:StandardPropertiesExposed(typeof(TextElement))]
-[assembly:StandardPropertiesExposed(typeof(VisualElement))]
-[assembly:StandardPropertiesExposed(typeof(BaseField<bool>))]
-[assembly:StandardPropertiesExposed(typeof(BaseField<string>))]
-[assembly:StandardPropertiesExposed(typeof(TextInputBaseField<string>))]
-[assembly:StandardPropertiesExposed(typeof(TextField))]
-[assembly:StandardPropertiesExposed(typeof(Toggle))]
+[assembly:PropertiesExposedForType(typeof(Label))]
+[assembly:PropertiesExposedForType(typeof(Button))]
+[assembly:PropertiesExposedForType(typeof(TextElement))]
+[assembly:PropertiesExposedForType(typeof(VisualElement))]
+[assembly:PropertiesExposedForType(typeof(BaseField<bool>))]
+[assembly:PropertiesExposedForType(typeof(BaseField<string>))]
+[assembly:PropertiesExposedForType(typeof(TextInputBaseField<string>))]
+[assembly:PropertiesExposedForType(typeof(TextField))]
+[assembly:PropertiesExposedForType(typeof(Toggle))]
 #if UNITY_2021_2_OR_NEWER
-[assembly:StandardPropertiesExposed(typeof(BaseBoolField))]
+[assembly:PropertiesExposedForType(typeof(BaseBoolField))]
 #endif
 #if UNITY_2021_1_OR_NEWER
-[assembly:StandardPropertiesExposed(typeof(AbstractProgressBar))]
-[assembly:StandardPropertiesExposed(typeof(ProgressBar))]
+[assembly:PropertiesExposedForType(typeof(AbstractProgressBar))]
+[assembly:PropertiesExposedForType(typeof(ProgressBar))]
 #endif
 
 namespace Abg.Properties

@@ -40,19 +40,23 @@ namespace Abg.Properties
             get
             {
                 if (instance == null)
-                    instance = new PropertyBag(typeof(TContainer), typeof(TContainer).GetFallbackToParent());
-                return instance;
-            }
-            set
-            {
-                instance = value;
-                if (instance != null)
                 {
                     PropertyBags.registeredBags.Add(typeof(TContainer));
-                    // Guard IL2CPP
-                    GetProvider();
+                    instance = new PropertyBag(typeof(TContainer), typeof(TContainer).GetFallbackToParent());
                 }
+
+                return instance;
             }
+            // set
+            // {
+            //     instance = value;
+            //     if (instance != null)
+            //     {
+            //         PropertyBags.registeredBags.Add(typeof(TContainer));
+            //         // Guard IL2CPP
+            //         GetProvider();
+            //     }
+            // }
         }
 
         internal static Func<IPropertyBag> GetProvider() => GetInstance;

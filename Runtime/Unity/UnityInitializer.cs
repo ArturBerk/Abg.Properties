@@ -8,17 +8,18 @@ using UnityEngine.Scripting;
 using Object = UnityEngine.Object;
 
 [assembly:InternalsVisibleTo("Abg.Bindings.Editor")]
-[assembly:ExposePropertiesType(typeof(Vector2))]
-[assembly:ExposePropertiesType(typeof(Vector3))]
-[assembly:ExposePropertiesType(typeof(Vector4))]
-[assembly:ExposePropertiesType(typeof(Vector2Int))]
-[assembly:ExposePropertiesType(typeof(Vector3Int))]
+[assembly:ExposePropertiesForType(typeof(Vector2))]
+[assembly:ExposePropertiesForType(typeof(Vector3))]
+[assembly:ExposePropertiesForType(typeof(Vector4))]
+[assembly:ExposePropertiesForType(typeof(Vector2Int))]
+[assembly:ExposePropertiesForType(typeof(Vector3Int))]
 
-[assembly:StandardPropertiesExposed(typeof(Object))]
-[assembly:StandardPropertiesExposed(typeof(MonoBehaviour))]
-[assembly:StandardPropertiesExposed(typeof(Component))]
-[assembly:StandardPropertiesExposed(typeof(Behaviour))]
-[assembly:StandardPropertiesExposed(typeof(Transform))]
+[assembly:PropertiesExposedForType(typeof(Object))]
+[assembly:PropertiesExposedForType(typeof(GameObject))]
+[assembly:PropertiesExposedForType(typeof(MonoBehaviour))]
+[assembly:PropertiesExposedForType(typeof(Component))]
+[assembly:PropertiesExposedForType(typeof(Behaviour))]
+[assembly:PropertiesExposedForType(typeof(Transform))]
 
 namespace Abg.Properties
 {
@@ -35,6 +36,7 @@ namespace Abg.Properties
 #endif
         {
             UnityEngine_ObjectBag.ExposeStandardProperties();
+            UnityEngine_GameObjectProperties.ExposeStandardProperties();
             UnityEngine_MonoBehaviourBag.ExposeStandardProperties();
             UnityEngine_ComponentBag.ExposeStandardProperties();
             UnityEngine_BehaviourBag.ExposeStandardProperties();

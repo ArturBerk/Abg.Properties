@@ -3,11 +3,11 @@
 namespace Abg.Properties
 {
     [AttributeUsage(AttributeTargets.Assembly, AllowMultiple = true)]
-    public class StandardPropertiesExposedAttribute : Attribute
+    public class PropertiesExposedForTypeAttribute : Attribute
     {
         public readonly Type ContainerType;
 
-        public StandardPropertiesExposedAttribute(Type containerType)
+        public PropertiesExposedForTypeAttribute(Type containerType)
         {
             ContainerType = containerType;
         }

@@ -3,11 +3,11 @@
 namespace Abg.Properties
 {
     [AttributeUsage(AttributeTargets.Assembly, AllowMultiple = true)]
-    public class ExposePropertiesTypeAttribute : Attribute
+    public class ExposePropertiesForTypeAttribute : Attribute
     {
         public readonly Type Type;
 
-        public ExposePropertiesTypeAttribute(Type type)
+        public ExposePropertiesForTypeAttribute(Type type)
         {
             Type = type;
         }

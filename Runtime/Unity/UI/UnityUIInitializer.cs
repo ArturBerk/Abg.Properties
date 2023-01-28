@@ -7,15 +7,15 @@ using UnityEngine.UI;
 using UnityEditor;
 #endif
 
-[assembly:StandardPropertiesExposed(typeof(TextMeshProUGUI))]
-[assembly:StandardPropertiesExposed(typeof(Button))]
-[assembly:StandardPropertiesExposed(typeof(InputField))]
-[assembly:StandardPropertiesExposed(typeof(TMP_Text))]
-[assembly:StandardPropertiesExposed(typeof(Graphic))]
-[assembly:StandardPropertiesExposed(typeof(MaskableGraphic))]
-[assembly:StandardPropertiesExposed(typeof(Selectable))]
-[assembly:StandardPropertiesExposed(typeof(TMP_InputField))]
-[assembly:StandardPropertiesExposed(typeof(Image))]
+[assembly:PropertiesExposedForType(typeof(TextMeshProUGUI))]
+[assembly:PropertiesExposedForType(typeof(Button))]
+[assembly:PropertiesExposedForType(typeof(InputField))]
+[assembly:PropertiesExposedForType(typeof(TMP_Text))]
+[assembly:PropertiesExposedForType(typeof(Graphic))]
+[assembly:PropertiesExposedForType(typeof(MaskableGraphic))]
+[assembly:PropertiesExposedForType(typeof(Selectable))]
+[assembly:PropertiesExposedForType(typeof(TMP_InputField))]
+[assembly:PropertiesExposedForType(typeof(Image))]
 
 namespace Abg.Properties
 {
