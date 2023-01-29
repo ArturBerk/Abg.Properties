@@ -41,6 +41,8 @@ namespace Abg.Properties
             TMPro_TMP_InputFieldBag.ExposeStandardProperties();
             TMPro_TextMeshProUGUIBag.ExposeStandardProperties();
             UnityEngine_UI_ImageBag.ExposeStandardProperties();
+            UnityEngine_CanvasProperties.ExposeStandardProperties();
+            UnityEngine_CanvasGroupProperties.ExposeStandardProperties();
         }
     }
 }
