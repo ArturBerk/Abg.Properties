@@ -7,6 +7,7 @@ using UnityEngine.UI;
 using UnityEditor;
 #endif
 
+[assembly: AlwaysLinkAssembly]
 [assembly:PropertiesExposedForType(typeof(TextMeshProUGUI))]
 [assembly:PropertiesExposedForType(typeof(Button))]
 [assembly:PropertiesExposedForType(typeof(InputField))]
@@ -23,13 +24,13 @@ namespace Abg.Properties
     public static class UnityUIInitializer
     {
         [Preserve]
-#if UNITY_EDITOR
-        [InitializeOnLoadMethod]
-        private static void InitializeEditor()
-#else
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
+// #if UNITY_EDITOR
+//         [InitializeOnLoadMethod]
+//         private static void InitializeEditor()
+// #else
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] 
         public static void Initialize()
-#endif
+//#endif
         {
             TMPro_TextMeshProUGUIBag.ExposeStandardProperties();
             UnityEngine_UI_ButtonBag.ExposeStandardProperties();

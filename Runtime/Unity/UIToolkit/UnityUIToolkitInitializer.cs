@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.Scripting;
 using UnityEngine.UIElements;
 
+[assembly: AlwaysLinkAssembly]
 [assembly:PropertiesExposedForType(typeof(Label))]
 [assembly:PropertiesExposedForType(typeof(Button))]
 [assembly:PropertiesExposedForType(typeof(TextElement))]

@@ -5,6 +5,7 @@ namespace Abg.Properties
     [UnityEngine.Scripting.PreserveAttribute]
     internal static class TMPro_TextMeshProUGUIBag
     {
+        [UnityEngine.Scripting.PreserveAttribute]
         public static void ExposeStandardProperties()
         {
             PropertyBags<TextMeshProUGUI>.Instance.AddProperties(

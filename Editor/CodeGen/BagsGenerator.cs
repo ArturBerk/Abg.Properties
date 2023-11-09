@@ -44,13 +44,13 @@ namespace Abg.Properties
             CompilationPipeline.assemblyCompilationFinished += OnAssemblyCompilationFinished;
             AssemblyReloadEvents.afterAssemblyReload += OnAfterAssemblyReload;
         }
-#endif
 
-        [MenuItem("Tools/Abg.Bindings/Generate Files")]
+        [MenuItem("Tools/Abg.Properties/Generate Properties")]
         private static void GenerateFiles()
         {
             GenerateBags();
         }
+#endif
 
         private static List<string> filesToRemove = new List<string>();
 

@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.Scripting;
 using Object = UnityEngine.Object;
 
+[assembly: AlwaysLinkAssembly]
 [assembly:InternalsVisibleTo("Abg.Bindings.Editor")]
 [assembly:ExposePropertiesForType(typeof(Vector2))]
 [assembly:ExposePropertiesForType(typeof(Vector3))]
