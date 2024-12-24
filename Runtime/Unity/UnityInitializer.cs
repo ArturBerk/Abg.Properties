@@ -9,11 +9,11 @@ using Object = UnityEngine.Object;
 
 [assembly: AlwaysLinkAssembly]
 [assembly:InternalsVisibleTo("Abg.Bindings.Editor")]
-[assembly:ExposePropertiesForType(typeof(Vector2))]
-[assembly:ExposePropertiesForType(typeof(Vector3))]
-[assembly:ExposePropertiesForType(typeof(Vector4))]
-[assembly:ExposePropertiesForType(typeof(Vector2Int))]
-[assembly:ExposePropertiesForType(typeof(Vector3Int))]
+[assembly:ExposePropertiesFromType(typeof(Vector2))]
+[assembly:ExposePropertiesFromType(typeof(Vector3))]
+[assembly:ExposePropertiesFromType(typeof(Vector4))]
+[assembly:ExposePropertiesFromType(typeof(Vector2Int))]
+[assembly:ExposePropertiesFromType(typeof(Vector3Int))]
 
 [assembly:PropertiesExposedForType(typeof(Object))]
 [assembly:PropertiesExposedForType(typeof(GameObject))]

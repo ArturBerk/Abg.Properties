@@ -42,7 +42,7 @@ namespace Abg.Properties
                 if (instance == null)
                 {
                     PropertyBags.registeredBags.Add(typeof(TContainer));
-                    instance = new PropertyBag(typeof(TContainer), typeof(TContainer).GetFallbackToParent());
+                    instance = new PropertyBag<TContainer>(typeof(TContainer).GetFallbackToParent());
                 }
 
                 return instance;
@@ -61,7 +61,7 @@ namespace Abg.Properties
 
         internal static Func<IPropertyBag> GetProvider() => GetInstance;
 
-        public static IPropertyBag GetInstance()
+        private static IPropertyBag GetInstance()
         {
             return Instance;
         }

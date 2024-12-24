@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 namespace Abg.Properties
 {
@@ -8,8 +9,10 @@ namespace Abg.Properties
         protected Dictionary<string, IProperty> Properties;
         protected readonly Func<IPropertyBag> FallbackProvider;
         private readonly Type containerType;
+        private IPropertyBag fallback;
+        private bool fallbackInitialized;
 
-        public PropertyBag(Type containerType, Func<IPropertyBag> fallbackProvider)
+        protected PropertyBag(Type containerType, Func<IPropertyBag> fallbackProvider)
         {
             FallbackProvider = fallbackProvider;
             this.containerType = containerType;
@@ -18,11 +21,7 @@ namespace Abg.Properties
         public IProperty GetProperty(string name)
         {
             if (TryGetProperty(name, out var property)) return property;
-            if (FallbackProvider != null)
-            {
-                var fallback = FallbackProvider.Invoke();
-                if (fallback != null && fallback.TryGetProperty(name, out property)) return property;
-            }
+            if (TryGetFallbackProperty(name, out property)) return property;
 
             throw new Exception($"Property {name} not found in type {containerType}");
         }
@@ -30,14 +29,21 @@ namespace Abg.Properties
         public bool TryGetProperty(string name, out IProperty property)
         {
             if (Properties != null && Properties.TryGetValue(name, out property)) return true;
-            if (FallbackProvider != null)
+            return TryGetFallbackProperty(name, out property);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        private bool TryGetFallbackProperty(string name, out IProperty property)
+        {
+            if (!fallbackInitialized)
+                fallback = FallbackProvider?.Invoke();
+            if (fallback == null)
             {
-                var fallback = FallbackProvider.Invoke();
-                if (fallback != null && fallback.TryGetProperty(name, out property)) return true;
+                property = null;
+                return false;
             }
 
-            property = null;
-            return false;
+            return fallback.TryGetProperty(name, out property);
         }
 
         public IEnumerable<IProperty> AllProperties
@@ -67,7 +73,7 @@ namespace Abg.Properties
         public void AddProperties(params IProperty[] properties)
         {
             if (properties == null || properties.Length == 0) return;
-            var newProperties = Properties != null 
+            var newProperties = Properties != null
                 ? new Dictionary<string, IProperty>(Properties)
                 : new Dictionary<string, IProperty>();
             foreach (IProperty property in properties)

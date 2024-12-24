@@ -85,6 +85,11 @@ namespace Abg.Properties
                         value = container.tooltip,
                     (UnityEngine.UIElements.VisualElement container, in System.String value) =>
                         container.tooltip = value
+                ), new DelegateProperty<UnityEngine.UIElements.VisualElement, System.Boolean>("display",
+                    (UnityEngine.UIElements.VisualElement container, out System.Boolean value) =>
+                        value = container.style.display == DisplayStyle.Flex,
+                    (UnityEngine.UIElements.VisualElement container, in System.Boolean value) =>
+                        container.style.display = value ? DisplayStyle.Flex : DisplayStyle.None
                 )
             );
         }
