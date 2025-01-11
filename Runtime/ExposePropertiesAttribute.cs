@@ -31,12 +31,6 @@ namespace Abg.Properties
     [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct, AllowMultiple = false)]
     public sealed class ExposePropertiesAttribute : Attribute
     {
-        public readonly bool ExposeAllProperties;
-
-        public ExposePropertiesAttribute(bool exposeAllProperties = false)
-        {
-            ExposeAllProperties = exposeAllProperties;
-        }
     }
     
     [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false)]
