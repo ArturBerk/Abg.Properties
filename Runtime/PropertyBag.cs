@@ -70,6 +70,18 @@ namespace Abg.Properties
             }
         }
 
+        public IEnumerable<IProperty> OwnProperties
+        {
+            get
+            {
+                if (Properties == null) yield break;
+                foreach (IProperty property in Properties.Values)
+                {
+                    yield return property;
+                }
+            }
+        }
+
         public void AddProperties(params IProperty[] properties)
         {
             if (properties == null || properties.Length == 0) return;

@@ -7,6 +7,7 @@ namespace Abg.Properties
         IProperty GetProperty(string name);
         bool TryGetProperty(string name, out IProperty property);
         IEnumerable<IProperty> AllProperties { get; }
+        IEnumerable<IProperty> OwnProperties { get; }
         void AddProperties(params IProperty[] properties);
     }
 }

@@ -12,11 +12,12 @@ using UnityEditor;
 [assembly:PropertiesExposedForType(typeof(Button))]
 [assembly:PropertiesExposedForType(typeof(InputField))]
 [assembly:PropertiesExposedForType(typeof(TMP_Text))]
-[assembly:PropertiesExposedForType(typeof(Graphic))]
+[assembly:PropertiesExposedForType(typeof(Graphic))] 
 [assembly:PropertiesExposedForType(typeof(MaskableGraphic))]
 [assembly:PropertiesExposedForType(typeof(Selectable))]
 [assembly:PropertiesExposedForType(typeof(TMP_InputField))]
 [assembly:PropertiesExposedForType(typeof(Image))]
+[assembly:PropertiesExposedForType(typeof(Toggle))]
 
 namespace Abg.Properties
 {
@@ -44,6 +45,7 @@ namespace Abg.Properties
             UnityEngine_UI_ImageBag.ExposeStandardProperties();
             UnityEngine_CanvasProperties.ExposeStandardProperties();
             UnityEngine_CanvasGroupProperties.ExposeStandardProperties();
+            UnityEngine_UI_Toggle_PropertyBag.ExposeStandardProperties();
         }
     }
 }

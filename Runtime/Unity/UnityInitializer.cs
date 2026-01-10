@@ -41,7 +41,7 @@ namespace Abg.Properties
             UnityEngine_MonoBehaviourBag.ExposeStandardProperties();
             UnityEngine_ComponentBag.ExposeStandardProperties();
             UnityEngine_BehaviourBag.ExposeStandardProperties();
-            UnityEngine_TransformBag.ExposeStandardProperties();
+            // UnityEngine_TransformBag.ExposeStandardProperties();
         }
     }
 }
