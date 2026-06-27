@@ -130,9 +130,6 @@ namespace Abg.Properties
                 ), new DelegateProperty<TMPro.TMP_Text, System.Single>("characterWidthAdjustment",
                     (TMPro.TMP_Text container, out System.Single value) => value = container.characterWidthAdjustment,
                     (TMPro.TMP_Text container, in System.Single value) => container.characterWidthAdjustment = value
-                ), new DelegateProperty<TMPro.TMP_Text, System.Boolean>("enableWordWrapping",
-                    (TMPro.TMP_Text container, out System.Boolean value) => value = container.enableWordWrapping,
-                    (TMPro.TMP_Text container, in System.Boolean value) => container.enableWordWrapping = value
                 ), new DelegateProperty<TMPro.TMP_Text, System.Single>("wordWrappingRatios",
                     (TMPro.TMP_Text container, out System.Single value) => value = container.wordWrappingRatios,
                     (TMPro.TMP_Text container, in System.Single value) => container.wordWrappingRatios = value
@@ -151,9 +148,6 @@ namespace Abg.Properties
                 ), new DelegateProperty<TMPro.TMP_Text, System.Boolean>("isTextTruncated",
                     (TMPro.TMP_Text container, out System.Boolean value) => value = container.isTextTruncated,
                     null
-                ), new DelegateProperty<TMPro.TMP_Text, System.Boolean>("enableKerning",
-                    (TMPro.TMP_Text container, out System.Boolean value) => value = container.enableKerning,
-                    (TMPro.TMP_Text container, in System.Boolean value) => container.enableKerning = value
                 ), new DelegateProperty<TMPro.TMP_Text, System.Boolean>("extraPadding",
                     (TMPro.TMP_Text container, out System.Boolean value) => value = container.extraPadding,
                     (TMPro.TMP_Text container, in System.Boolean value) => container.extraPadding = value
